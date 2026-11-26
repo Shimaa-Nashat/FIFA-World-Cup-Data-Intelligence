@@ -1311,6 +1311,7 @@ h2 em {
   border-color: #c9972b50;
 }
 .hero-pitch {
+  overflow: hidden;
   position: relative;
   width: 79%;
   aspect-ratio: 1.55;
