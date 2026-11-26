@@ -2,6 +2,10 @@ import React, { useEffect,useState  } from "react";
 import useInViewOnce from "./hooks/useInViewOnce.js";
 import {
   Activity,
+  SquareDashedPlus,
+  ArrowUpFromLine,
+  Mop,
+  GraphPath,
   AlertTriangle,
   ArrowRight,
   ArrowUpRight,
@@ -14,7 +18,6 @@ import {
   Check,
   Database,
   Download,
-  FileCode2,
   GitBranch,
   Trophy,
   Users,
@@ -34,6 +37,7 @@ const DATA_ZIP = `${BASE}Fifa%20worldcup%20data.zip`;
 const sourceIcons = [Trophy, BarChart3, Activity, Database, Users];
 const sqlStages = [
   {
+    icon: SquareDashedPlus,
     number: "01",
     title: "Create database",
     file: "01_create_database.sql",
@@ -41,6 +45,7 @@ const sqlStages = [
       "Create the relational database structure, tables, keys, and constraints.",
   },
   {
+    icon: ArrowUpFromLine,
     number: "02",
     title: "Load data",
     file: "02_bulk_insert_all.sql",
@@ -48,6 +53,7 @@ const sqlStages = [
       "Load the original CSV datasets into SQL Server in proper relationship order.",
   },
   {
+    icon: Mop,
     number: "03",
     title: "Clean data",
     file: "03_update_missing_data.sql",
@@ -55,6 +61,7 @@ const sqlStages = [
       "Complete and update missing data where reliable source information is available.",
   },
   {
+    icon: GraphPath,
     number: "04",
     title: "Analytics",
     file: "04_analytical_queries.sql",
@@ -351,12 +358,12 @@ function DataLabPage() {
               </p>
             </LabHeading>
             <div className="lab-pipeline-track">
-              {sqlStages.map((stage, index) => (
+              {sqlStages.map((icon,stage, index) => (
                 <React.Fragment key={stage.file}>
                   <article className="lab-pipeline-card">
                     <div className="lab-pipeline-card-head">
                       <span>{stage.number}</span>
-                      <FileCode2 size={19} />
+                      <stage.icon size={19} />
                     </div>
                     <h3>{stage.title}</h3>
                     <p className="lab-stage-description">{stage.description}</p>
