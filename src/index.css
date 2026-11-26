@@ -3186,6 +3186,12 @@ h2 em {
   border: 1px solid #ffffff22;
   border-radius: 15px;
   background: #0b2945;
+  transition: all 0.2s;
+}
+.lab-pipeline-card:hover {
+  border-color: var(--lab-gold);
+  box-shadow: 0 14px 34px #102c3818;
+  transform: translateY(-3px);
 }
 .lab-pipeline-card-head {
   display: flex;
@@ -3359,7 +3365,13 @@ h2 em {
   padding: 15px 7px;
   border-bottom: 1px solid #d8e1dc;
   color: var(--lab-green-dark);
+  transition: all 0.2s;
 }
+.lab-resource-stack > a:hover {
+    border-bottom: var(--lab-green);
+    transform: translateY(-2px);
+}
+
 .lab-resource-stack > a {
   min-height: 76px;
 }
@@ -3498,6 +3510,15 @@ h2 em {
   border-radius: 7px;
   background: #fff;
   box-shadow: 0 8px 26px #102c380c;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.lab-notebook-card:hover {
+  border-color: var(--lab-green);
+  box-shadow: 0 14px 34px #102c3818;
+  transform: translateY(-3px);
 }
 .lab-notebook-number {
   grid-column: 1;
@@ -3555,6 +3576,15 @@ h2 em {
   border: 1px solid #d4e5dc;
   border-radius: 5px;
   background: #fff;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.lab-validation-card:hover {
+  border-color: var(--lab-green-dark);
+  box-shadow: 0 14px 34px #102c3818;
+  transform: translateY(-2px);
 }
 .lab-validation-card svg {
   width: 17px;
@@ -3591,6 +3621,15 @@ h2 em {
   color: #604f29;
   background: #fff8e8;
   font-size: 14px;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.lab-validation-warning:hover{
+    border-color: var(--gold-light);
+  box-shadow: 0 14px 34px #102c3818;
+  transform: translateY(-2px);
 }
 .lab-validation-warning svg {
   flex: 0 0 auto;
@@ -3667,6 +3706,15 @@ h2 em {
   border: 1px solid #ffffff25;
   border-radius: 5px;
   background: #0b2945;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.lab-run-steps li:hover {
+  border-color: var(--lab-gold);
+  box-shadow: 0 14px 34px #102c3818;
+  transform: translateY(-3px);
 }
 .lab-run-steps li > span {
   color: var(--lab-gold);
