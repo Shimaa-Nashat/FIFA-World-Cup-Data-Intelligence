@@ -3365,10 +3365,9 @@ h2 em {
   padding: 15px 7px;
   border-bottom: 1px solid #d8e1dc;
   color: var(--lab-green-dark);
-  transition: all 0.2s;
+  transition: transform 0.2s;
 }
 .lab-resource-stack > a:hover {
-    border-bottom: var(--lab-green);
     transform: translateY(-2px);
 }
 
@@ -3584,7 +3583,7 @@ h2 em {
 .lab-validation-card:hover {
   border-color: var(--lab-green-dark);
   box-shadow: 0 14px 34px #102c3818;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 .lab-validation-card svg {
   width: 17px;
@@ -3627,9 +3626,9 @@ h2 em {
     box-shadow 0.2s;
 }
 .lab-validation-warning:hover{
-    border-color: var(--gold-light);
+    border-color: #b38e18;
   box-shadow: 0 14px 34px #102c3818;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 .lab-validation-warning svg {
   flex: 0 0 auto;
