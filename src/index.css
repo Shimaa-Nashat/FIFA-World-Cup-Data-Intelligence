@@ -1380,9 +1380,9 @@ h2 em {
   z-index: 2;
   left: 6%;
   top: 50%;
-  width: 18px;
-  height: 18px;
-  margin: -9px 0 0 -9px;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
   animation: ball-pass 8s ease-in-out infinite;
 }
 /* shadow on the grass */
@@ -1390,26 +1390,21 @@ h2 em {
   content: "";
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: 18px;
-  height: 8px;
-  margin: -1px 0 0 -9px;
+  top: 62%;
+  width: 28px;
+  height: 11px;
+  margin-left: -14px;
   border-radius: 50%;
-  background: rgba(8, 28, 45, 0.28);
-  filter: blur(2px);
+  background: rgba(8, 28, 45, 0.32);
+  filter: blur(3px);
 }
-/* the ball (scaleY cancels the pitch's perspective squash) */
+/* the ball: classic black-and-white football (scaleY cancels the pitch squash) */
 .pitch-ball::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 30%, #fff 0 38%, transparent 40%),
-    radial-gradient(circle at 50% 52%, #0d2942 0 18%, transparent 20%),
-    radial-gradient(circle at 50% 50%, #fff 0 62%, #dfe6e3 100%);
-  border: 1.5px solid var(--navy);
-  box-shadow: 0 0 0 4px rgba(11, 122, 85, 0.14);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='white' stroke='%230d2942' stroke-width='4'/%3E%3Cpath d='M50 32l17 12-6 20H39l-6-20z' fill='%230d2942'/%3E%3Cpath d='M50 32V12M67 44l20-7M61 64l12 17M39 64L27 81M33 44L13 37' stroke='%230d2942' stroke-width='3.5' fill='none'/%3E%3Cpath d='M38 5h24l-7 9H45zM96 46l-1 18-11 3-5-12zM4 46l1 18 11 3 5-12zM27 88l11-6h24l11 6-14 9H41z' fill='%230d2942'/%3E%3Ccircle cx='36' cy='30' r='9' fill='white' opacity='.35'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(8, 28, 45, 0.35));
   transform: scaleY(1.45);
   animation: ball-hop 2s ease-in-out infinite;
 }
@@ -2631,13 +2626,13 @@ h2 em {
     width: 77%;
   }
   .pitch-ball {
-    width: 14px;
-    height: 14px;
-    margin: -7px 0 0 -7px;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
   }
   .pitch-ball::before {
-    width: 14px;
-    margin-left: -7px;
+    width: 20px;
+    margin-left: -10px;
   }
   .hero-sparkline {
     right: 4%;
