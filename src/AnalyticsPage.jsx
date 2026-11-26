@@ -74,6 +74,7 @@ function AnalyticsHero() {
           <i />
           <b />
           <span />
+          <div className="pitch-ball" />
         </div>
         <div className="hero-data-point point-one" />
         <div className="hero-data-point point-two" />
@@ -96,6 +97,24 @@ function AnalyticsHero() {
       </a>
     </section>
   );
+}
+
+function MetricCount({ value, start }) {
+  const target = Number(String(value).replaceAll(",", ""));
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!start) return undefined;
+    let frame;
+    const begin = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - begin) / 1050, 1);
+      setCount(Math.round(target * (1 - (1 - progress) ** 4)));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [start, target]);
+  return count.toLocaleString("en-US");
 }
 
 function AnalyticsMetrics() {
@@ -121,23 +140,6 @@ function AnalyticsMetrics() {
       </div>
     </section>
   );
-}
-function MetricCount({ value, start }) {
-  const target = Number(value.replaceAll(",", ""));
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    if (!start) return undefined;
-    let frame;
-    const begin = performance.now();
-    const tick = (now) => {
-      const progress = Math.min((now - begin) / 1050, 1);
-      setCount(Math.round(target * (1 - (1 - progress) ** 4)));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [start, target]);
-  return count.toLocaleString("en-US");
 }
 
 function InsightHeading({ number, eyebrow, title, description }) {
@@ -296,7 +298,6 @@ function XGComparisonChart() {
   const [hover, setHover] = useState(null);
   const max = 3,
     left = 52,
-    width = 720,
     baseline = 220,
     chartTop = 30,
     scale = (baseline - chartTop) / max;
