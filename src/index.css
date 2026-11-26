@@ -1380,31 +1380,32 @@ h2 em {
   z-index: 2;
   left: 6%;
   top: 50%;
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
   animation: ball-pass 8s ease-in-out infinite;
 }
-/* shadow on the grass */
+/* soft contact shadow on the grass */
 .pitch-ball::before {
   content: "";
   position: absolute;
   left: 50%;
-  top: 62%;
-  width: 28px;
-  height: 11px;
-  margin-left: -14px;
+  top: 66%;
+  width: 22px;
+  height: 9px;
+  margin-left: -11px;
   border-radius: 50%;
-  background: rgba(8, 28, 45, 0.32);
-  filter: blur(3px);
+  background: radial-gradient(ellipse, rgba(8, 28, 45, 0.45), transparent 70%);
+  filter: blur(1.5px);
+  animation: ball-shadow 2s ease-in-out infinite;
 }
-/* the ball: classic black-and-white football (scaleY cancels the pitch squash) */
+/* shaded 3D football (scaleY cancels the pitch squash) */
 .pitch-ball::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='white' stroke='%230d2942' stroke-width='4'/%3E%3Cpath d='M50 32l17 12-6 20H39l-6-20z' fill='%230d2942'/%3E%3Cpath d='M50 32V12M67 44l20-7M61 64l12 17M39 64L27 81M33 44L13 37' stroke='%230d2942' stroke-width='3.5' fill='none'/%3E%3Cpath d='M38 5h24l-7 9H45zM96 46l-1 18-11 3-5-12zM4 46l1 18 11 3 5-12zM27 88l11-6h24l11 6-14 9H41z' fill='%230d2942'/%3E%3Ccircle cx='36' cy='30' r='9' fill='white' opacity='.35'/%3E%3C/svg%3E") center / contain no-repeat;
-  filter: drop-shadow(0 2px 3px rgba(8, 28, 45, 0.35));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.36' cy='.32' r='.78'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.6' stop-color='%23e3e7e6'/%3E%3Cstop offset='1' stop-color='%23a9b3b8'/%3E%3C/radialGradient%3E%3CradialGradient id='s' cx='.4' cy='.36' r='.75'%3E%3Cstop offset='.45' stop-color='%23000' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23081c2d' stop-opacity='.55'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g)'/%3E%3Cg stroke='%2395a1a7' stroke-width='1.6' fill='none' stroke-linejoin='round'%3E%3Cpath d='M50 31V15M68 45l18-6M61 66l11 15M39 66L28 81M32 45L14 39'/%3E%3Cpath d='M50 15l-13-9M50 15l13-9M86 39l4 15M86 39l-4-14M72 81l-12 10M72 81l14-6M28 81l12 10M28 81L14 75M14 39l-4 15M14 39l4-14'/%3E%3C/g%3E%3Cg fill='%2310202c'%3E%3Cpath d='M50 31l18 14-7 21H39l-7-21z'/%3E%3Cpath d='M37 6l13 9 13-9-4-3H41zM90 54l-4-15 5 4 3 11zM10 54l4-15-5 4-3 11zM60 91l12-10 4 6-7 8zM40 91L28 81l-4 6 7 8z'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23s)'/%3E%3Cellipse cx='34' cy='26' rx='13' ry='8' fill='%23fff' opacity='.55' transform='rotate(-30 34 26)'/%3E%3Ccircle cx='50' cy='50' r='48' fill='none' stroke='%23081c2d' stroke-opacity='.35' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(8, 28, 45, 0.3));
   transform: scaleY(1.45);
   animation: ball-hop 2s ease-in-out infinite;
 }
@@ -2203,6 +2204,17 @@ h2 em {
     top: 52%;
   }
 }
+@keyframes ball-shadow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.7);
+    opacity: 0.55;
+  }
+}
 @keyframes ball-hop {
   0%,
   100% {
@@ -2626,13 +2638,13 @@ h2 em {
     width: 77%;
   }
   .pitch-ball {
-    width: 22px;
-    height: 22px;
-    margin: -11px 0 0 -11px;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
   }
   .pitch-ball::before {
-    width: 20px;
-    margin-left: -10px;
+    width: 16px;
+    margin-left: -8px;
   }
   .hero-sparkline {
     right: 4%;
