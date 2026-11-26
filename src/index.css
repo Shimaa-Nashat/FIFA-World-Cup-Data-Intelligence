@@ -3284,6 +3284,11 @@ h2 em {
   border-radius: 8px;
   background: #f7f8f5;
   box-shadow: 0 24px 64px #071a2f16;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.lab-erd-preview:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 34px 84px #071a2f1a;
 }
 .lab-erd-preview-bar {
   height: 43px;
