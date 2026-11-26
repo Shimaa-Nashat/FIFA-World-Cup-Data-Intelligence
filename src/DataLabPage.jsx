@@ -1,26 +1,27 @@
-import React, { useEffect,useState  } from "react";
+import React, { useEffect, useState } from "react";
 import useInViewOnce from "./hooks/useInViewOnce.js";
 import {
   Activity,
-  SquareDashedPlus,
-  ArrowUpFromLine,
-  Mop,
-  GraphPath,
   AlertTriangle,
   ArrowRight,
+  ArrowUpFromLine,
   ArrowUpRight,
   BarChart3,
-  StickyNoteCheck,
-   DatabaseSearch,
-  DatabaseCheck,
-  DatabaseX,
   BookOpen,
   Check,
   Database,
   Download,
+  Eraser,
+  FileCode2,
   GitBranch,
+  Layers,
+  NotebookPen,
+  Search,
+  ShieldCheck,
+  Sparkles,
   Trophy,
   Users,
+  Workflow,
 } from "lucide-react";
 import SiteNav from "./SiteNav.jsx";
 import SiteFooter from "./SiteFooter.jsx";
@@ -35,9 +36,10 @@ import {
 
 const DATA_ZIP = `${BASE}Fifa%20worldcup%20data.zip`;
 const sourceIcons = [Trophy, BarChart3, Activity, Database, Users];
+
 const sqlStages = [
   {
-    icon: SquareDashedPlus,
+    icon: Layers,
     number: "01",
     title: "Create database",
     file: "01_create_database.sql",
@@ -53,7 +55,7 @@ const sqlStages = [
       "Load the original CSV datasets into SQL Server in proper relationship order.",
   },
   {
-    icon: Mop,
+    icon: Sparkles,
     number: "03",
     title: "Clean data",
     file: "03_update_missing_data.sql",
@@ -61,7 +63,7 @@ const sqlStages = [
       "Complete and update missing data where reliable source information is available.",
   },
   {
-    icon: GraphPath,
+    icon: Workflow,
     number: "04",
     title: "Analytics",
     file: "04_analytical_queries.sql",
@@ -72,21 +74,21 @@ const sqlStages = [
 
 const notebooks = [
   [
-    DatabaseSearch,
+    Search,
     "01",
     "Data analysis",
     "01_data_analysis.ipynb",
     "Inspect source tables, missing values, duplicates, data types, unique values, and descriptive statistics.",
   ],
   [
-    DatabaseX,
+    Eraser,
     "02",
     "Data cleaning",
     "02_data_cleaning.ipynb",
     "Remove empty and duplicate records, clean fields, standardize dates, and export cleaned datasets.",
   ],
   [
-    DatabaseCheck,
+    ShieldCheck,
     "03",
     "Data validation",
     "03_data_validation.ipynb",
@@ -171,7 +173,7 @@ const resources = [
     "download",
   ],
   [
-    StickyNoteCheck,
+    NotebookPen,
     "Python notebooks",
     "Four analysis, cleaning, validation, and SQL notebooks",
     `${BASE}python/FIFA_World_Cup_Python_Scripts.zip`,
@@ -194,6 +196,14 @@ const resources = [
   [Database, "Source data", "Original project datasets", DATA_ZIP, "download"],
 ];
 
+const metrics = () => [
+  [fmt(DB_META.tables), "Tables"],
+  [fmt(DB_META.relationships), "Relationships"],
+  [fmt(DB_META.records), "Records"],
+  [fmt(DB_META.matches), "Matches"],
+  [String(DB_META.tournaments), "Tournaments"],
+];
+
 function DownloadLink({ href, children, className = "" }) {
   return (
     <a className={`lab-download-action ${className}`} href={href} download>
@@ -203,7 +213,7 @@ function DownloadLink({ href, children, className = "" }) {
 }
 
 function MetricCount({ value, start }) {
-  const target = Number(value.replaceAll(",", ""));
+  const target = Number(String(value).replaceAll(",", ""));
   const [count, setCount] = useState(0);
   useEffect(() => {
     if (!start) return undefined;
@@ -239,6 +249,7 @@ function LabHeading({ eyebrow, title, accent, className = "", children }) {
 
 function DataLabPage() {
   const [ref, visible] = useInViewOnce(0.25);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) =>
@@ -277,7 +288,10 @@ function DataLabPage() {
                 and analytical workflows behind the FIFA World Cup.
               </p>
               <div className="lab-hero-v2-actions">
-                <DownloadLink className="lab-button lab-button-teal" href={`${BASE}FIFA_World_Cup_Documentation.pdf`}>
+                <DownloadLink
+                  className="lab-button lab-button-teal"
+                  href={`${BASE}FIFA_World_Cup_Documentation.pdf`}
+                >
                   Download Documentation
                 </DownloadLink>
                 <a className="lab-button lab-button-light" href={ERD_URL}>
@@ -293,15 +307,9 @@ function DataLabPage() {
             <span className="lab-metrics-label">
               THE GAME, IN DATA <i /> PROJECT AT A GLANCE
             </span>
-            <div className="lab-metrics" aria-label="Project totals">
-              {[
-                [fmt(DB_META.tables), "Tables"],
-                [fmt(DB_META.relationships), "Relationships"],
-                [fmt(DB_META.records), "Records"],
-                [fmt(DB_META.matches), "Matches"],
-                [String(DB_META.tournaments), "Tournaments"],
-              ].map(([value, label], index) => (
-                <div className={`lab-metric-${index + 1}`} key={label} ref={ref}>
+            <div className="lab-metrics" aria-label="Project totals" ref={ref}>
+              {metrics().map(([value, label], index) => (
+                <div className={`lab-metric-${index + 1}`} key={label}>
                   <MetricCount value={value} start={visible} />
                   <span>{label}</span>
                 </div>
@@ -310,7 +318,10 @@ function DataLabPage() {
           </div>
         </section>
 
-        <section className="lab-sources-v2 source-lab-heading-v2 analytics-reveal" id="sources">
+        <section
+          className="lab-sources-v2 source-lab-heading-v2 analytics-reveal"
+          id="sources"
+        >
           <div className="lab-shell">
             <LabHeading
               eyebrow="01 / DATA SOURCES"
@@ -358,31 +369,36 @@ function DataLabPage() {
               </p>
             </LabHeading>
             <div className="lab-pipeline-track">
-              {sqlStages.map((icon,stage, index) => (
-                <React.Fragment key={stage.file}>
-                  <article className="lab-pipeline-card">
-                    <div className="lab-pipeline-card-head">
-                      <span>{stage.number}</span>
-                      <stage.icon size={19} />
-                    </div>
-                    <h3>{stage.title}</h3>
-                    <p className="lab-stage-description">{stage.description}</p>
-                    <DownloadLink
-                      className="lab-stage-download"
-                      href={`${BASE}sql/${stage.file}`}
-                    >
-                      Download script
-                    </DownloadLink>
-                  </article>
-                  {index < sqlStages.length - 1 && (
-                    <ArrowRight
-                      className="lab-pipeline-arrow"
-                      size={18}
-                      aria-hidden="true"
-                    />
-                  )}
-                </React.Fragment>
-              ))}
+              {sqlStages.map((stage, index) => {
+                const StageIcon = stage.icon;
+                return (
+                  <React.Fragment key={stage.file}>
+                    <article className="lab-pipeline-card">
+                      <div className="lab-pipeline-card-head">
+                        <span>{stage.number}</span>
+                        <StageIcon size={19} />
+                      </div>
+                      <h3>{stage.title}</h3>
+                      <p className="lab-stage-description">
+                        {stage.description}
+                      </p>
+                      <DownloadLink
+                        className="lab-stage-download"
+                        href={`${BASE}sql/${stage.file}`}
+                      >
+                        Download script
+                      </DownloadLink>
+                    </article>
+                    {index < sqlStages.length - 1 && (
+                      <ArrowRight
+                        className="lab-pipeline-arrow"
+                        size={18}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </div>
             <div className="lab-sql-workflow">
               <span>SQL WORKFLOW</span>
